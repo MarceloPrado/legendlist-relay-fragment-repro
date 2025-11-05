@@ -1,0 +1,6 @@
+{
+  "schema": "server/schema.graphql",
+  "src": "./",
+  "language": "typescript",
+  "artifactDirectory": "src/__generated__"
+}

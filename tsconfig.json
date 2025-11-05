@@ -1,0 +1,14 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "baseUrl": "./",
+    "paths": {
+      "@/components/*": ["src/components/*"],
+      "@/relay/*": ["src/relay/*"]
+    },
+    "types": ["expo", "react", "react-native"],
+    "strict": true
+  },
+  "include": ["app", "src", "server", "**/*.ts", "**/*.tsx"],
+  "exclude": ["node_modules"]
+}
