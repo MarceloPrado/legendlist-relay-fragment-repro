@@ -44,39 +44,12 @@ pnpm start
 2. Tap **Send**. The optimistic entry appears immediately.
 3. Roughly 2.5 s later, when the mutation resolves, Metro logs the familiar warning:
 
-   - `Warning: Relay: Expected to have been able to read non-null data for fragment 'messageRowFragment' ...`
-   - followed by a `TypeError` when the recycled row tries to read fields from the deleted optimistic record.
-4. Open **ScrollView Example** and repeat; no warning is emitted.
+   - ` ERROR  Warning: Relay: Expected to have been able to read non-null data for fragment `messageRowFragment` declared in `useFragment()`, since fragment reference was non-null. Make sure that that `useFragment()`'s parent isn't holding on to and/or passing a fragment reference for data that has been deleted. `
+4. Open **ScrollView Example** and/or **FlatList Example** and repeat; no warning is emitted.
 
 The difference between the screens is just the list component. Both share the same Relay query, fragment, and mutation (with identical optimistic response).
 
-## Project Structure
-
-```
-legendlist-relay/
- ├─ app/
- │   ├─ _layout.tsx          # Expo Router stack
- │   ├─ index.tsx            # Landing page with navigation helpers
- │   ├─ legend-list/         # LegendList reproduction screen
- │   └─ scroll-view/         # ScrollView baseline screen
- ├─ server/
- │   ├─ index.ts             # GraphQL Yoga server with in-memory feed
- │   └─ schema.graphql       # SDL referenced by relay-compiler
- ├─ src/
- │   ├─ components/MessageRow.tsx
- │   └─ relay/environment.ts
- ├─ relay.config.json        # Relay compiler configuration
- └─ README.md
-```
-
-## Helpful Commands
-
-- `pnpm server` – start the Yoga server with hot reload via `tsx`.
-- `pnpm relay` – generate Relay artifacts into `src/__generated__`.
-- `pnpm start` – run Expo (choose `i` / `a` / `w` as needed).
-- `pnpm typecheck` – optional strict TypeScript check.
-
-## Why the Warning Appears
+## Hypothesis: Why the Warning Appears
 
 `LegendList` recycles row containers and only updates them when it detects a data change. Because Relay swaps the optimistic record in-place when the network payload arrives, `LegendList` continues to hold the stale fragment reference. The ScrollView example re-renders rows every time, so it never tries to read the deleted optimistic record.
 

@@ -25,6 +25,10 @@ export default function RootLayout() {
           options={{ title: "ScrollView Example" }}
         />
         <Stack.Screen
+          name="flat-list"
+          options={{ title: "FlatList Example" }}
+        />
+        <Stack.Screen
           name="legend-list"
           options={{ title: "LegendList Example" }}
         />

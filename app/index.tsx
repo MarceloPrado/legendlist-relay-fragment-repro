@@ -5,11 +5,11 @@ export default function HomeScreen() {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <Text style={styles.title}>LegendList vs ScrollView</Text>
+      <Text style={styles.title}>LegendList vs ScrollView vs FlatList</Text>
       <Text style={styles.paragraph}>
         This Expo app demonstrates the optimistic fragment issue we see when
         using Relay with LegendList. Use the navigation links below to compare
-        the two implementations.
+        the implementations.
       </Text>
 
 
@@ -18,6 +18,12 @@ export default function HomeScreen() {
         style={styles.link}
       >
         Open ScrollView Example
+      </Link>
+      <Link
+        href={{ pathname: "/flat-list", params: { text: "Hello from FlatList" } }}
+        style={styles.link}
+      >
+        Open FlatList Example
       </Link>
       <Link
         href={{ pathname: "/legend-list", params: { text: "Hello from LegendList" } }}
