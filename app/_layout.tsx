@@ -1,5 +1,5 @@
 import { Stack } from "expo-router";
-import { ReactNode, useMemo } from "react";
+import { type ReactNode, useMemo } from "react";
 import { RelayEnvironmentProvider } from "react-relay/hooks";
 import { relayEnvironment } from "@/relay/environment";
 

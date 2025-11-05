@@ -1,51 +1,38 @@
 // @ts-nocheck
+
+import { LegendList } from "@legendapp/list";
 import { useLocalSearchParams } from "expo-router";
 import { useMemo, useRef, useState } from "react";
 import { Button, StyleSheet, TextInput, View } from "react-native";
-import { LegendList } from "@legendapp/list";
-import { graphql, useLazyLoadQuery, useMutation } from "react-relay";
-import { MessageRow } from "@/components/MessageRow";
-
-const ConversationQuery = graphql`
-  query legendList_ConversationQuery {
-    conversation {
-      id
-      feed(last: 20) @connection(key: "Conversation_feed") {
-        __id
-        edges {
-          node {
-            id
-            __typename
-            ...MessageRowFragment
-          }
-        }
-      }
-    }
-  }
-`;
-
-const PostMessageMutation = graphql`
-  mutation legendList_PostMessageMutation(
-    $input: PostMessageInput!
-    $connections: [ID!]!
-  ) {
-    postMessage(input: $input) {
-      message
-        @appendNode(edgeTypeName: "MessageEdge", connections: $connections) {
-        id
-        __typename
-        ...MessageRowFragment
-      }
-    }
-  }
-`;
+import { graphql, useLazyLoadQuery } from "react-relay";
+import { MessageRow } from "@/components/message-row";
+import { usePostMessage } from "@/hooks/usePostMessage";
 
 export default function LegendListScreen() {
   const params = useLocalSearchParams<{ text?: string }>();
   const [draft, setDraft] = useState(params.text ?? "Hello from LegendList");
-  const listRef = useRef<LegendList<any>>(null);
+  const listRef = useRef<LegendList<MessageRowFragment$key>>(null);
 
-  const data = useLazyLoadQuery(ConversationQuery, {});
+  const data = useLazyLoadQuery(
+    graphql`
+      query legendList_ConversationQuery {
+        conversation {
+          id
+          feed(last: 20) @connection(key: "Conversation_feed") {
+            __id
+            edges {
+              node {
+                id
+                __typename
+                ...messageRowFragment
+              }
+            }
+          }
+        }
+      }
+    `,
+    {},
+  );
   const connectionId = data.conversation?.feed?.__id;
   const edges = data.conversation?.feed?.edges ?? [];
 
@@ -54,34 +41,15 @@ export default function LegendListScreen() {
     [edges],
   );
 
-  const [commit, isInFlight] = useMutation(PostMessageMutation);
+  const { sendMessage: postMessage, isInFlight } = usePostMessage({
+    connectionId,
+    onCompleted: () => {
+      listRef.current?.scrollToEnd?.({ animated: true });
+    },
+  });
 
   function sendMessage() {
-    if (!draft.trim() || !connectionId) {
-      return;
-    }
-
-    commit({
-      variables: {
-        input: { text: draft.trim() },
-        connections: [connectionId],
-      },
-      optimisticResponse: {
-        postMessage: {
-          message: {
-            id: `optimistic-${Date.now()}`,
-            __typename: "Message",
-            text: draft.trim(),
-            createdAt: new Date().toISOString(),
-          },
-        },
-      },
-      onCompleted: () => {
-        requestAnimationFrame(() => {
-          listRef.current?.scrollToEnd?.({ animated: true });
-        });
-      },
-    });
+    postMessage(draft);
   }
 
   return (

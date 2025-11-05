@@ -9,47 +9,35 @@ import {
   TextInput,
   View,
 } from "react-native";
-import { graphql, useLazyLoadQuery, useMutation } from "react-relay";
-import { MessageRow } from "@/components/MessageRow";
-
-const ConversationQuery = graphql`
-  query scrollView_ConversationQuery {
-    conversation {
-      id
-      feed(last: 20) @connection(key: "Conversation_feed") {
-        __id
-        edges {
-          node {
-            id
-            __typename
-            ...MessageRowFragment
-          }
-        }
-      }
-    }
-  }
-`;
-
-const PostMessageMutation = graphql`
-  mutation scrollView_PostMessageMutation(
-    $input: PostMessageInput!
-    $connections: [ID!]!
-  ) {
-    postMessage(input: $input) {
-      message
-        @appendNode(edgeTypeName: "MessageEdge", connections: $connections) {
-        id
-        __typename
-        ...MessageRowFragment
-      }
-    }
-  }
-`;
+import { graphql, useLazyLoadQuery } from "react-relay";
+import type { legendList_ConversationQuery } from "src/__generated__/legendList_ConversationQuery.graphql";
+import { MessageRow } from "@/components/message-row";
+import { usePostMessage } from "@/hooks/usePostMessage";
 
 export default function ScrollViewScreen() {
   const params = useLocalSearchParams<{ text?: string }>();
   const [draft, setDraft] = useState(params.text ?? "Hello from ScrollView");
-  const data = useLazyLoadQuery(ConversationQuery, {});
+
+  const data = useLazyLoadQuery<legendList_ConversationQuery>(
+    graphql`
+      query scrollView_ConversationQuery {
+        conversation {
+          id
+          feed(last: 20) @connection(key: "Conversation_feed") {
+            __id
+            edges {
+              node {
+                id
+                __typename
+                ...messageRowFragment
+              }
+            }
+          }
+        }
+      }
+    `,
+    {},
+  );
   const connectionId = data.conversation?.feed?.__id;
   const edges = data.conversation?.feed?.edges ?? [];
 
@@ -58,29 +46,12 @@ export default function ScrollViewScreen() {
     [edges],
   );
 
-  const [commit, isInFlight] = useMutation(PostMessageMutation);
+  const { sendMessage: postMessage, isInFlight } = usePostMessage({
+    connectionId,
+  });
 
   function sendMessage() {
-    if (!draft.trim() || !connectionId) {
-      return;
-    }
-
-    commit({
-      variables: {
-        input: { text: draft.trim() },
-        connections: [connectionId],
-      },
-      optimisticResponse: {
-        postMessage: {
-          message: {
-            id: `optimistic-${Date.now()}`,
-            __typename: "Message",
-            text: draft.trim(),
-            createdAt: new Date().toISOString(),
-          },
-        },
-      },
-    });
+    postMessage(draft);
   }
 
   return (

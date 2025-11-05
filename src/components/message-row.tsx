@@ -1,17 +1,24 @@
-// @ts-nocheck
-import { graphql, useFragment } from "react-relay";
 import { StyleSheet, Text, View } from "react-native";
+import { graphql, useFragment } from "react-relay";
+import type { messageRowFragment$key } from "src/__generated__/messageRowFragment.graphql";
 
-const messageRowFragment = graphql`
-  fragment MessageRowFragment on Message {
-    id
-    text
-    createdAt
-  }
-`;
-
-export function MessageRow({ fragmentRef, index }: { fragmentRef: any; index: number }) {
-  const data = useFragment(messageRowFragment, fragmentRef);
+export function MessageRow({
+  fragmentRef,
+  index,
+}: {
+  fragmentRef: messageRowFragment$key;
+  index: number;
+}) {
+  const data = useFragment(
+    graphql`
+    fragment messageRowFragment on Message {
+      id
+      text
+      createdAt
+    }
+  `,
+    fragmentRef,
+  );
 
   return (
     <View style={styles.row}>

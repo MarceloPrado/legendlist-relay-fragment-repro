@@ -23,7 +23,9 @@ const messages = [
 
 function toConnection(allMessages, last) {
   const effectiveLast = last ?? allMessages.length;
-  const slice = allMessages.slice(Math.max(allMessages.length - effectiveLast, 0));
+  const slice = allMessages.slice(
+    Math.max(allMessages.length - effectiveLast, 0),
+  );
   const edges = slice.map((message) => ({
     cursor: message.id,
     node: message,
@@ -77,5 +79,7 @@ const yoga = createYoga({
 const PORT = Number(process.env.PORT ?? 4000);
 
 createServer(yoga).listen(PORT, () => {
-  console.log(`🚀 Yoga GraphQL server ready at http://localhost:${PORT}/graphql`);
+  console.log(
+    `🚀 Yoga GraphQL server ready at http://localhost:${PORT}/graphql`,
+  );
 });

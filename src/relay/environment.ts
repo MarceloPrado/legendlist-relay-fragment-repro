@@ -3,7 +3,10 @@ import { Environment, Network, RecordSource, Store } from "relay-runtime";
 const GRAPHQL_URL =
   process.env.EXPO_PUBLIC_GRAPHQL_URL ?? "http://localhost:4000/graphql";
 
-async function fetchGraphQL(operation: any, variables: Record<string, unknown>) {
+async function fetchGraphQL(
+  operation: any,
+  variables: Record<string, unknown>,
+) {
   const response = await fetch(GRAPHQL_URL, {
     method: "POST",
     headers: {

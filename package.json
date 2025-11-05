@@ -22,12 +22,15 @@
     "relay-runtime": "^16.1.0"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.3.3",
+    "@types/node": "^20.17.0",
     "@types/react": "^19.0.3",
     "@types/react-native": "~0.73.0",
+    "@types/react-relay": "^18.2.1",
+    "@types/relay-runtime": "^19.0.3",
     "babel-plugin-relay": "^16.1.0",
     "relay-compiler": "^16.1.0",
     "tslib": "^2.6.2",
-    "typescript": "^5.5.4",
-    "@types/node": "^20.17.0"
+    "typescript": "^5.5.4"
   }
 }
