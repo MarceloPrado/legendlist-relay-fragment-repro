@@ -1,7 +1,7 @@
 import { Stack } from "expo-router";
 import { type ReactNode, useMemo } from "react";
 import { RelayEnvironmentProvider } from "react-relay/hooks";
-import { relayEnvironment } from "@/relay/environment";
+import { relayEnvironment } from "../src/relay/environment";
 
 function Providers({ children }: { children: ReactNode }) {
   const environment = useMemo(() => relayEnvironment, []);

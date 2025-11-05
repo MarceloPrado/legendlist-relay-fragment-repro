@@ -10,9 +10,9 @@ import {
   View,
 } from "react-native";
 import { graphql, useLazyLoadQuery } from "react-relay";
-import type { legendList_ConversationQuery } from "src/__generated__/legendList_ConversationQuery.graphql";
-import { MessageRow } from "@/components/message-row";
-import { usePostMessage } from "@/hooks/usePostMessage";
+import type { legendList_ConversationQuery } from "../../src/__generated__/legendList_ConversationQuery.graphql";
+import { MessageRow } from "../../src/components/message-row";
+import { usePostMessage } from "../../src/hooks/use-post-message";
 
 export default function ScrollViewScreen() {
   const params = useLocalSearchParams<{ text?: string }>();

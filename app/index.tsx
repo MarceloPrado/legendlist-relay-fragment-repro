@@ -1,9 +1,7 @@
 import { Link } from "expo-router";
-import { useState } from "react";
-import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { ScrollView, StyleSheet, Text } from "react-native";
 
 export default function HomeScreen() {
-  const [text, setText] = useState("Hello from the optimistic mutation!");
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
@@ -14,32 +12,15 @@ export default function HomeScreen() {
         the two implementations.
       </Text>
 
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>Mutation Text</Text>
-        <Text style={styles.paragraph}>
-          Both screens reuse the same Relay mutation. Update the message text
-          before navigating to easily spot the optimistic entry.
-        </Text>
-        <TextInput
-          value={text}
-          onChangeText={setText}
-          placeholder="Message text"
-          style={styles.input}
-        />
-        <Text style={styles.hint}>
-          The screen components read this text via the router params so you can
-          tweak it once.
-        </Text>
-      </View>
 
       <Link
-        href={{ pathname: "/scroll-view", params: { text } }}
+        href={{ pathname: "/scroll-view", params: { text: "Hello from ScrollView" } }}
         style={styles.link}
       >
         Open ScrollView Example
       </Link>
       <Link
-        href={{ pathname: "/legend-list", params: { text } }}
+        href={{ pathname: "/legend-list", params: { text: "Hello from LegendList" } }}
         style={styles.link}
       >
         Open LegendList Example

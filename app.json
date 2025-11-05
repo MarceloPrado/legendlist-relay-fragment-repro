@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "legendlist-relay-repro",
+    "slug": "legendlist-relay-repro",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.legendlist.relay"
+    },
+    "android": {
+      "package": "com.legendlist.relay"
+    },
+    "scheme": "legendlist-relay",
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}

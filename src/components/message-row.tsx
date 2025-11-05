@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from "react-native";
 import { graphql, useFragment } from "react-relay";
-import type { messageRowFragment$key } from "src/__generated__/messageRowFragment.graphql";
+import type { messageRowFragment$key } from "../__generated__/messageRowFragment.graphql";
 
 export function MessageRow({
   fragmentRef,
@@ -19,6 +19,11 @@ export function MessageRow({
   `,
     fragmentRef,
   );
+
+  if (!data) {
+    console.error("This should never happen, but due to LegendList's internal, it does.")
+    return null;
+  }
 
   return (
     <View style={styles.row}>

@@ -5,8 +5,8 @@ import { useLocalSearchParams } from "expo-router";
 import { useMemo, useRef, useState } from "react";
 import { Button, StyleSheet, TextInput, View } from "react-native";
 import { graphql, useLazyLoadQuery } from "react-relay";
-import { MessageRow } from "@/components/message-row";
-import { usePostMessage } from "@/hooks/usePostMessage";
+import { MessageRow } from "../../src/components/message-row";
+import { usePostMessage } from "../../src/hooks/use-post-message";
 
 export default function LegendListScreen() {
   const params = useLocalSearchParams<{ text?: string }>();

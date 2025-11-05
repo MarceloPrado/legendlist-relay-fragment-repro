@@ -1,5 +1,5 @@
 import { graphql, useMutation } from "react-relay";
-import type { usePostMessage_PostMessageMutation } from "src/__generated__/usePostMessage_PostMessageMutation.graphql";
+import type { usePostMessage_PostMessageMutation } from "../__generated__/usePostMessage_PostMessageMutation.graphql";
 
 interface UsePostMessageOptions {
   connectionId: string | null | undefined;
